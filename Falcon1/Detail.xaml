@@ -1,0 +1,384 @@
+﻿<UserControl x:Class="Falcon1.Detail"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Name="Root"
+             Background="Transparent"
+             HorizontalAlignment="Stretch"
+             VerticalAlignment="Stretch"
+             Visibility="Collapsed"
+             mc:Ignorable="d"
+             d:Visibility="Visible"
+             d:DesignWidth="1280"
+             d:DesignHeight="710"
+             d:Background="White">
+
+    <!-- ========== GLOBAL STYLES ========== -->
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="Col.Black" Color="#111111"/>
+        <SolidColorBrush x:Key="Col.BlackHover" Color="#1A1A1A"/>
+        <SolidColorBrush x:Key="Col.Primary" Color="#D32F2F"/>
+        <SolidColorBrush x:Key="Col.PrimaryHover" Color="#B71C1C"/>
+        <SolidColorBrush x:Key="Col.Border" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="Col.Muted" Color="#6B7280"/>
+        <SolidColorBrush x:Key="Col.White" Color="#FFFFFF"/>
+
+        <!-- ปุ่มพื้นฐาน -->
+        <Style x:Key="Btn.Base" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Col.Black}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+            <Setter Property="ToolTip" Value="สินค้าหมดสต๊อก"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="10" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource Col.BlackHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.5"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ปุ่มสีแดง -->
+        <Style x:Key="Btn.Primary" TargetType="Button" BasedOn="{StaticResource Btn.Base}">
+            <Setter Property="Background" Value="{StaticResource Col.Primary}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="10" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource Col.PrimaryHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.5"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ปุ่ม + / - -->
+        <Style x:Key="Btn.Qty" TargetType="Button">
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Background" Value="{StaticResource Col.White}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Col.White}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+            <Setter Property="ToolTip" Value="สินค้าหมดสต๊อก"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#F3F4F6"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#E5E7EB"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.5"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- กล่องจำนวน + TextBox -->
+        <Style x:Key="Box.Qty" TargetType="Border">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Col.Border}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="{StaticResource Col.White}"/>
+            <Setter Property="Padding" Value="3"/>
+        </Style>
+
+        <Style x:Key="Txt.Qty" TargetType="TextBox">
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Col.White}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="{StaticResource Col.White}"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+            <Setter Property="ToolTip" Value="สินค้าหมดสต๊อก"/>
+            <Setter Property="IsEnabled" Value="True"/>
+        </Style>
+    </UserControl.Resources>
+
+    <!-- ========== OVERLAY ========== -->
+    <Grid x:Name="OverlayRoot" Background="#66000000" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+
+        <Border x:Name="CardRoot"
+                CornerRadius="12"
+                Background="White"
+                BorderBrush="{StaticResource Col.Border}"
+                BorderThickness="1"
+                Padding="18"
+                Width="1280"
+                Height="710"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <!-- โครงหลัก -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- หัว -->
+                <Grid Grid.Row="0" Margin="6,0,6,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Product Detail"
+                               VerticalAlignment="Center"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#111"/>
+
+                    <Button Grid.Column="1"
+                            Content="✕"
+                            Width="36"
+                            Height="32"
+                            Background="#F3F4F6"
+                            BorderBrush="{StaticResource Col.Border}"
+                            FontSize="16"
+                            Padding="0"
+                            Click="Close_Click"/>
+                </Grid>
+
+                <!-- เนื้อหา -->
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              CanContentScroll="True">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="440"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- ซ้าย: รูป -->
+                        <Grid Grid.Column="0" Margin="25,0,35,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Border BorderBrush="{StaticResource Col.Border}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Background="White"
+                                    Width="656"
+                                    Height="430"
+                                    ClipToBounds="True">
+                                <Image x:Name="MainImage"
+                                       Stretch="Uniform"
+                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                            </Border>
+
+                            <ScrollViewer Grid.Row="1"
+                                          Margin="0,10,0,0"
+                                          Width="656"
+                                          HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Hidden">
+                                <ItemsControl x:Name="ThumbRepeater" d:ItemsSource="{d:SampleData ItemCount=4}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemContainerStyle>
+                                        <Style TargetType="ContentPresenter">
+                                            <Setter Property="Margin" Value="6"/>
+                                        </Style>
+                                    </ItemsControl.ItemContainerStyle>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <RadioButton GroupName="Thumbs"
+                                                         Tag="{Binding}"
+                                                         Checked="Thumb_Checked"
+                                                         Cursor="Hand"
+                                                         Background="Transparent"
+                                                         BorderThickness="0">
+                                                <RadioButton.Template>
+                                                    <ControlTemplate TargetType="RadioButton">
+                                                        <Border Width="112" Height="74" CornerRadius="8"
+                                                                Background="White"
+                                                                BorderBrush="{StaticResource Col.Border}" BorderThickness="1">
+                                                            <Grid>
+                                                                <Image Source="{Binding}" Stretch="Uniform"
+                                                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                <Rectangle x:Name="Underline" Height="3" VerticalAlignment="Bottom"
+                                                                           RadiusX="2" RadiusY="2" Fill="#111111"
+                                                                           Opacity="0" Margin="10,0,10,6"/>
+                                                            </Grid>
+                                                        </Border>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter TargetName="Underline" Property="Opacity" Value="0.6"/>
+                                                            </Trigger>
+                                                            <Trigger Property="IsChecked" Value="True">
+                                                                <Setter TargetName="Underline" Property="Opacity" Value="1"/>
+                                                            </Trigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </RadioButton.Template>
+                                            </RadioButton>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+
+                            <!-- ========== รายละเอียดสินค้า (แก้เฉพาะส่วนนี้) ========== -->
+                            <StackPanel Grid.Row="2" Margin="0,18,0,0">
+                                <TextBlock Text="รายละเอียดสินค้า" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Border BorderBrush="{StaticResource Col.Border}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Background="#FAFAFA"
+                                        Padding="10"
+                                        Width="656">
+                                    <TextBlock x:Name="DescText"
+                                               FontSize="15"
+                                               TextWrapping="Wrap"
+                                               LineHeight="24"
+                                               TextTrimming="WordEllipsis"
+                                               d:Text="รายละเอียดจำลองสำหรับดูเลย์เอาต์"/>
+                                </Border>
+                            </StackPanel>
+                            <!-- ========== /รายละเอียดสินค้า ========== -->
+                        </Grid>
+
+                        <!-- ขวา: ข้อมูล -->
+                        <StackPanel Grid.Column="1" Margin="14,0,18,0">
+
+                            <!-- ชื่อสินค้า -->
+                            <TextBlock x:Name="TitleText"
+                                       FontSize="35"
+                                       FontWeight="Bold"
+                                       TextWrapping="Wrap"
+                                       LineHeight="40"
+                                       d:Text="Product Name"/>
+
+                            <!-- Category – SubCategory (ฟอนต์ 18 + ระยะห่างเพิ่ม) -->
+                            <TextBlock x:Name="CatText"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource Col.Muted}"
+                                       Margin="0,16,0,40"
+                                       TextWrapping="Wrap"
+                                       d:Text="Category  –  SubCategory"/>
+
+                            <!-- ราคา -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                                <TextBlock Text="ราคา: " FontSize="25" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="PriceText" FontSize="25" FontWeight="Bold" d:Text="8,500 ฿"/>
+                            </StackPanel>
+
+                            <!-- สต็อก -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                                <TextBlock Text="คลังสินค้า: " FontSize="25" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="StockText" FontSize="25" d:Text="0"/>
+                            </StackPanel>
+
+                            <!-- จำนวน -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,22">
+                                <TextBlock Text="จำนวน: " FontSize="25" VerticalAlignment="Center"/>
+                                <Border Style="{StaticResource Box.Qty}" Margin="14,0,0,0">
+                                    <Grid Width="110" Height="28">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="1"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="1"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button x:Name="MinusBtn" Grid.Column="0" Style="{StaticResource Btn.Qty}" Content="−" Click="DecQty_Click"/>
+                                        <Rectangle Grid.Column="1" Fill="{StaticResource Col.Border}"/>
+                                        <TextBox x:Name="QtyBox" Grid.Column="2" Style="{StaticResource Txt.Qty}" Text="1"/>
+                                        <Rectangle Grid.Column="3" Fill="{StaticResource Col.Border}"/>
+                                        <Button x:Name="PlusBtn" Grid.Column="4" Style="{StaticResource Btn.Qty}" Content="+" Click="IncQty_Click"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- ปุ่ม/ป้ายขายหมด -->
+                            <Grid>
+                                <StackPanel x:Name="ActionsPanel" Orientation="Horizontal" Visibility="Visible">
+                                    <Button x:Name="AddBtn" Style="{StaticResource Btn.Base}" Width="180" Height="46"
+                                            Content="เพิ่มลงตะกร้า" Click="AddToCart_Click"/>
+                                    <Button x:Name="BuyBtn" Style="{StaticResource Btn.Primary}" Width="180" Height="46"
+                                            Margin="20,0,0,0" Content="ซื้อเลย" Click="BuyNow_Click"/>
+                                </StackPanel>
+
+                                <Border x:Name="SoldOutOverlay"
+                                        Visibility="Collapsed"
+                                        Background="#F3F4F6"
+                                        CornerRadius="10"
+                                        BorderBrush="{StaticResource Col.Border}"
+                                        BorderThickness="1"
+                                        Width="380" Height="46">
+                                    <Grid>
+                                        <TextBlock Text="ขออภัย สินค้าขายหมดแล้ว"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="16"
+                                                   Foreground="#666"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

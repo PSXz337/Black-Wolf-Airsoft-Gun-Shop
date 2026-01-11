@@ -1,0 +1,248 @@
+﻿<Window x:Class="Falcon1.Payment"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ชำระเงิน"
+        Width="1550" Height="824"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        ResizeMode="NoResize"
+        Background="#FAFAFA"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        x:Name="Root"
+        DataContext="{Binding RelativeSource={RelativeSource Self}}">
+
+    <!-- ===== STYLES ===== -->
+    <Window.Resources>
+        <SolidColorBrush x:Key="ColCard"   Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ColBorder" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="ColMuted"  Color="#6B7280"/>
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource ColCard}"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="24"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ColBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.15"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Btn.Primary" TargetType="Button">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="MinWidth" Value="220"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#111111"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="22" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Btn.Danger" TargetType="Button" BasedOn="{StaticResource Btn.Primary}">
+            <Setter Property="Background" Value="#D32F2F"/>
+        </Style>
+
+        <Style x:Key="Btn.Outline" TargetType="Button">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="20" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- ===== STRUCTURE ===== -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0" Background="Black">
+            <Grid>
+                <TextBlock Text="ชำระเงิน" Foreground="White"
+                           FontSize="20" FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="1" Margin="80,40,80,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="40"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- CARD LEFT -->
+            <Border Grid.Column="0" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="18"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- QR -->
+                    <StackPanel Grid.Row="0" VerticalAlignment="Top">
+                        <TextBlock Text="สแกนเพื่อชำระเงิน" FontSize="22" FontWeight="Bold"
+                                   HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                        <Grid HorizontalAlignment="Center" VerticalAlignment="Top">
+                            <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1"
+                                    CornerRadius="16" Padding="12">
+                                <Image Source="{Binding QrImagePath}" Width="220" Height="220"
+                                       Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            </Border>
+                            <TextBlock Text="ไม่พบไฟล์ QR" Foreground="#9CA3AF" FontSize="14"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsQrMissing}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- รายละเอียดคำสั่งซื้อ -->
+                    <Border Grid.Row="2" Background="#FCFCFD" BorderBrush="#ECECEC" BorderThickness="1"
+                            CornerRadius="12" Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="รายละเอียดคำสั่งซื้อ" FontSize="22" FontWeight="SemiBold"
+                                       Foreground="#222" Margin="0,0,0,12"/>
+
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="ชื่อผู้ใช้" Foreground="#555" FontSize="18"/>
+                                <TextBlock Grid.Column="1" Text="{Binding CustomerName}" Foreground="#111" FontSize="20"/>
+                            </Grid>
+
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="วันที่ทำรายการ" Foreground="#555" FontSize="18"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding OrderDate, StringFormat={}{0:dd/MM/yyyy HH:mm}}"
+                                           Foreground="#111" FontSize="20"/>
+                            </Grid>
+
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="จำนวนสินค้าที่สั่งซื้อ" Foreground="#555" FontSize="18"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding TotalQuantity, StringFormat={}{0} รายการ}"
+                                           Foreground="#111" FontSize="20"/>
+                            </Grid>
+
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="ยอดสั่งซื้อรวม" Foreground="#555" FontSize="18"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding Subtotal, StringFormat={}{0:N2} ฿}"
+                                           Foreground="#111" FontSize="22" FontWeight="Bold"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- CARD RIGHT: แนบสลิป (ปุ่มอยู่กึ่งกลางใต้ช่องรูป) -->
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="แนบหลักฐานการชำระเงิน" FontSize="22" FontWeight="Bold"
+                               Margin="0,0,0,16"/>
+
+                    <!-- กรอบภาพสลิป: กำหนดความสูงคงที่เล็กน้อย เพื่อให้กึ่งกลางสวย -->
+                    <Grid x:Name="SlipBox" Height="340" Margin="0,0,0,12" ClipToBounds="True">
+                        <Rectangle RadiusX="12" RadiusY="12" Fill="White"
+                                   Stroke="#7A7A7A" StrokeThickness="1"
+                                   StrokeDashArray="2 2"/>
+                        <Image Source="{Binding SlipPath}" Stretch="Uniform" Margin="10"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock Text="ยังไม่ได้เลือกสลิป" Foreground="#9CA3AF" FontSize="14"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SlipPath}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding SlipPath}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+
+                    <TextBlock Text="รองรับไฟล์ .png .jpg .jpeg .bmp .gif"
+                               Foreground="{StaticResource ColMuted}" FontSize="13"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,8"/>
+
+                    <!-- ปุ่มอัปโหลด: กึ่งกลางใต้ช่องภาพตามที่ขอ -->
+                    <Button Style="{StaticResource Btn.Outline}" Content="อัปโหลด"
+                            HorizontalAlignment="Center"
+                            Click="UploadSlip_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- FOOTER -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal"
+                    HorizontalAlignment="Center" Margin="0,0,0,28">
+            <Button Style="{StaticResource Btn.Primary}"
+                    Content="ยกเลิกการทำรายการ" Click="Cancel_Click"/>
+            <Button Style="{StaticResource Btn.Danger}"
+                    Content="ยืนยันการชำระ" Margin="28,0,0,0"
+                    Click="Confirm_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

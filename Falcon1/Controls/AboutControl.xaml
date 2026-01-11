@@ -1,0 +1,51 @@
+﻿<UserControl x:Class="Falcon1.Controls.AboutControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="1550" Height="760"
+             Background="#FAFAFA"
+             SnapsToDevicePixels="True"
+             TextOptions.TextRenderingMode="ClearType"
+             TextOptions.TextFormattingMode="Ideal">
+
+    <Grid Background="#FAFAFA">
+
+        <!-- Header -->
+        <Border Background="#111827"
+                Height="80"
+                VerticalAlignment="Top"
+                SnapsToDevicePixels="True">
+            <Grid>
+                <TextBlock Text="About Us"
+                           Foreground="White"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           TextOptions.TextFormattingMode="Display"
+                           TextOptions.TextRenderingMode="ClearType"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Body -->
+        <Grid Margin="0,80,0,0" Background="#FAFAFA">
+            <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40">
+                <!-- เฟรมภาพ 16:9 -->
+                <Viewbox StretchDirection="Both"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         MaxWidth="1280"
+                         MaxHeight="720">
+                    <!-- แสดงภาพโดยตรง ไม่มีขอบ -->
+                    <Image Source="/Images/About.png"
+                           Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           SnapsToDevicePixels="True"
+                           UseLayoutRounding="True"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+                </Viewbox>
+            </Grid>
+        </Grid>
+
+    </Grid>
+</UserControl>

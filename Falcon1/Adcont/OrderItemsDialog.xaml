@@ -1,0 +1,62 @@
+﻿<Window x:Class="Falcon1.Adcont.OrderItemsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="รายละเอียดคำสั่งซื้อ"
+        Width="720" Height="560"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#FFFFFF"
+        ShowInTaskbar="False">
+
+    <Border Background="#FFFFFF" Padding="18">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ===== Header ===== -->
+            <StackPanel Grid.Row="0" Orientation="Vertical">
+                <TextBlock x:Name="TitleText"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="#111827"/>
+
+                <TextBlock x:Name="SubText"
+                           Margin="0,6,0,0"
+                           Foreground="#374151"
+                           FontSize="13"/>
+
+                <Separator Margin="0,10,0,12"/>
+                <TextBlock Text="รายการสินค้า" FontWeight="SemiBold" FontSize="14"/>
+                <Rectangle Height="1" Fill="#E5E7EB" Margin="0,6,0,0"/>
+            </StackPanel>
+
+            <!-- ===== รายการสินค้า ===== -->
+            <ScrollViewer Grid.Row="1"
+                          Margin="0,12,0,12"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="ItemsHost"/>
+            </ScrollViewer>
+
+            <!-- ===== สรุปท้ายใบเสร็จ ===== -->
+            <StackPanel Grid.Row="2" Orientation="Vertical">
+                <Rectangle Height="1" Fill="#E5E7EB" Margin="0,0,0,10"/>
+                <DockPanel LastChildFill="False">
+                    <TextBlock x:Name="SummaryLeft"
+                               DockPanel.Dock="Left"
+                               FontSize="13"
+                               Foreground="#6B7280"/>
+                    <TextBlock x:Name="SummaryRight"
+                               DockPanel.Dock="Right"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               TextAlignment="Right"
+                               Foreground="#111827"/>
+                </DockPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

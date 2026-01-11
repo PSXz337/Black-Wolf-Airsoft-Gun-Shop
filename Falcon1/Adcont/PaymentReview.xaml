@@ -1,0 +1,291 @@
+﻿<UserControl x:Class="Falcon1.PaymentReview"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="1366" d:DesignHeight="768"
+             Background="White">
+
+    <!-- ========== THEME / STYLES ========== -->
+    <UserControl.Resources>
+
+        <!-- ===== สีหลัก ===== -->
+        <SolidColorBrush x:Key="TableBg" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="BorderSoft" Color="#E7E7EA"/>
+        <SolidColorBrush x:Key="HeaderBg" Color="#F7F7FA"/>
+        <SolidColorBrush x:Key="HeaderText" Color="#111827"/>
+        <SolidColorBrush x:Key="RowText" Color="#1F2937"/>
+        <SolidColorBrush x:Key="RowAltBg" Color="#FCFCFE"/>
+        <SolidColorBrush x:Key="RowHover" Color="#F3F4F6"/>
+        <!-- โทนเลือก: เทา ไม่มีฟ้า -->
+        <SolidColorBrush x:Key="RowSelected" Color="#D1D5DB"/>
+        <SolidColorBrush x:Key="CellDivider" Color="#F0F0F3"/>
+
+        <!-- ===== สีหัวการ์ด ===== -->
+        <SolidColorBrush x:Key="TitleBg"   Color="#3F444A"/>
+        <!-- เทาเข้มกลาง -->
+        <SolidColorBrush x:Key="TitleText" Color="#FFFFFF"/>
+
+        <!-- ===== ปุ่มโค้งมนมินิมอล ===== -->
+        <Style x:Key="RoundedButton" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                CornerRadius="6"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="4,0,4,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ===== DataGrid Styles ===== -->
+        <Style x:Key="ModernColumnHeader" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource HeaderBg}"/>
+            <Setter Property="Foreground" Value="{StaticResource HeaderText}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+
+        <Style x:Key="ModernRowStyle" TargetType="DataGridRow">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource RowText}"/>
+            <Setter Property="Background" Value="{StaticResource TableBg}"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderBrush" Value="{StaticResource CellDivider}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource RowHover}"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource RowSelected}"/>
+                    <Setter Property="Foreground" Value="{StaticResource RowText}"/>
+                </Trigger>
+                <Trigger Property="AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="{StaticResource RowAltBg}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModernCellStyle" TargetType="DataGridCell">
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderBrush" Value="{StaticResource CellDivider}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource RowSelected}"/>
+                    <Setter Property="Foreground" Value="{StaticResource RowText}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CellTextLeft" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+    </UserControl.Resources>
+
+    <!-- ========== LAYOUT ========== -->
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="6.5*"/>
+            <ColumnDefinition Width="24"/>
+            <ColumnDefinition Width="3.5*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Title Card (centered) ===== -->
+        <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                Background="#D1D5DB" 
+                CornerRadius="12"
+                Padding="16"
+                Margin="0,0,0,14">
+            <TextBlock Text="Payment Review Queue"
+                       Foreground="Black"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- ===== Left: Table ===== -->
+        <Border Grid.Row="1" Grid.Column="0"
+                Background="{StaticResource TableBg}"
+                BorderBrush="{StaticResource BorderSoft}"
+                BorderThickness="1"
+                CornerRadius="10">
+            <DataGrid x:Name="PendingGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      HeadersVisibility="Column"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      RowHeaderWidth="0"
+                      GridLinesVisibility="None"
+                      AlternationCount="2"
+                      EnableRowVirtualization="True"
+                      EnableColumnVirtualization="True"
+                      Margin="4"
+                      BorderThickness="0"
+                      ColumnHeaderStyle="{StaticResource ModernColumnHeader}"
+                      RowStyle="{StaticResource ModernRowStyle}"
+                      CellStyle="{StaticResource ModernCellStyle}">
+                <DataGrid.Resources>
+                    <!-- ใช้โทนเทาแทน Highlight ฟ้า -->
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#D1D5DB"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#111827"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#D1D5DB"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#111827"/>
+                </DataGrid.Resources>
+
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Order" Width="90">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding order_id}" Style="{StaticResource CellTextLeft}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="User" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding username}" Style="{StaticResource CellTextLeft}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Amount (฿) ชิดซ้าย -->
+                    <DataGridTemplateColumn Header="Amount (฿)" Width="130">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding subtotal, StringFormat={}{0:N2}}"
+                                           Style="{StaticResource CellTextLeft}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Created At" Width="170">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding created_at}" Style="{StaticResource CellTextLeft}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Slip Path" Width="220">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding slip_path}" Style="{StaticResource CellTextLeft}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Spacer -->
+        <Border Grid.Row="1" Grid.Column="1"/>
+
+        <!-- ===== Right: Slip Preview ===== -->
+        <Border Grid.Row="1" Grid.Column="2"
+                Background="#FAFAFB"
+                BorderBrush="{StaticResource BorderSoft}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="14"
+                MinWidth="420"
+                VerticalAlignment="Stretch">
+            <Grid VerticalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Slip Preview"
+                               FontSize="18"
+                               FontWeight="SemiBold"/>
+                    <TextBlock x:Name="CardSubtitle"
+                               Text="Select an order on the left to preview its slip."
+                               Foreground="#777"/>
+                </StackPanel>
+
+                <!-- Slip Area -->
+                <Border Grid.Row="1"
+                        Background="White"
+                        BorderBrush="#DDDDDD"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="6"
+                        Margin="0,10,0,10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top">
+                    <Viewbox Stretch="Uniform"
+                             Width="293" Height="440">
+                        <Image x:Name="SlipPreview"
+                               Stretch="Uniform"
+                               SnapsToDevicePixels="True"
+                               UseLayoutRounding="True"/>
+                    </Viewbox>
+                </Border>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal"
+                            HorizontalAlignment="Center" Margin="0,0,0,0">
+                    <Button x:Name="BtnReject"
+                            Content="Reject"
+                            Width="120" Height="36"
+                            Background="#E53935"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            BorderThickness="0"
+                            Style="{StaticResource RoundedButton}"
+                            Margin="0,0,10,0"/>
+                    <Button x:Name="BtnApprove"
+                            Content="Approve"
+                            Width="120" Height="36"
+                            Background="White"
+                            Foreground="Black"
+                            FontWeight="SemiBold"
+                            BorderBrush="Black"
+                            BorderThickness="1.5"
+                            Style="{StaticResource RoundedButton}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

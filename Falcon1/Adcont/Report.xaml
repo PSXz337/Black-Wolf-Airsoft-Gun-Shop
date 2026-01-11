@@ -1,0 +1,251 @@
+﻿<UserControl x:Class="Falcon1.Adcont.Report"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Width="1280" Height="720"
+             Background="White">
+
+    <UserControl.Resources>
+        <!-- โทนพื้นหลัง / เงา -->
+        <SolidColorBrush x:Key="PanelBg" Color="#F4F6F8"/>
+        <DropShadowEffect x:Key="SoftShadow" BlurRadius="10" ShadowDepth="1" Opacity="0.12"/>
+
+        <!-- DataGrid: อ่านง่าย / virtualization -->
+        <Style x:Key="NiceGrid" TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Extended"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="RowHeight" Value="32"/>
+            <Setter Property="ColumnHeaderHeight" Value="34"/>
+            <Setter Property="AlternationCount" Value="2"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#FAFAFA"/>
+            <Setter Property="BorderBrush" Value="#D8DEE6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="EnableRowVirtualization" Value="True"/>
+            <Setter Property="EnableColumnVirtualization" Value="True"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="ColumnHeaderStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#EEF2F6"/>
+                        <Setter Property="Foreground" Value="#111827"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="BorderBrush" Value="#D8DEE6"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="Padding" Value="6,0,6,0"/>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource PanelBg}" CornerRadius="12" Margin="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ===== Header / Filters ===== -->
+            <Border Grid.Row="0" Background="#ECEFF3" CornerRadius="12"
+                    Padding="20" Margin="0,0,0,12" Effect="{StaticResource SoftShadow}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- ฟิลเตอร์ -->
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="Auto"/>
+                        <!-- KPI: โชว์เฉพาะหมวดประวัติ -->
+                    </Grid.RowDefinitions>
+
+                    <!-- ฟิลเตอร์ -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Reports Overview" FontSize="22" FontWeight="Bold"
+                                   Foreground="#111827" Margin="0,0,16,0"/>
+
+                        <!-- ประเภทรีพอร์ต -->
+                        <ComboBox x:Name="ReportTypeBox" Width="220" Height="28"
+                                  SelectedIndex="0"
+                                  SelectionChanged="ReportTypeBox_SelectionChanged"
+                                  Margin="0,0,12,0">
+                            <ComboBoxItem Content="ประวัติการซื้อขาย"/>
+                            <ComboBoxItem Content="สินค้าขายดี"/>
+                            <ComboBoxItem Content="หมวดย่อยขายดี"/>
+                        </ComboBox>
+
+                        <TextBlock Text="วัน" VerticalAlignment="Center" Margin="10,0,6,0"/>
+                        <ComboBox x:Name="DayBox" Width="90" Height="28" Margin="0,0,10,0"/>
+
+                        <TextBlock Text="เดือน" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="MonthBox" Width="110" Height="28" Margin="0,0,10,0"/>
+
+                        <TextBlock Text="ปี" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="YearBox" Width="90" Height="28" Margin="0,0,10,0"/>
+
+                        <Button x:Name="BtnLoad" Content="โหลดข้อมูล"
+                                Padding="14,4"
+                                FontSize="13"
+                                Background="#111827" Foreground="White"
+                                BorderBrush="Transparent" Cursor="Hand"
+                                Click="BtnLoad_Click"/>
+                    </StackPanel>
+
+                    <!-- KPI แถบเล็ก (เฉพาะหมวดประวัติ) -->
+                    <Border x:Name="KpiBar" Grid.Row="2"
+                            Background="#FDFDFD" CornerRadius="6" Padding="8,4"
+                            BorderBrush="#D8DEE6" BorderThickness="1"
+                            Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
+                                <TextBlock Text="จำนวนคำสั่งซื้อ: " FontSize="13" Foreground="#555"/>
+                                <TextBlock x:Name="KpiOrders" Text="0" FontSize="13" FontWeight="SemiBold" Foreground="#333"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
+                                <TextBlock Text="จำนวนรายการสั่งซื้อ: " FontSize="13" Foreground="#555"/>
+                                <TextBlock x:Name="KpiLineItems" Text="0" FontSize="13" FontWeight="SemiBold" Foreground="#333"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
+                                <TextBlock Text="จำนวนการสั่งซื้อ: " FontSize="13" Foreground="#555"/>
+                                <TextBlock x:Name="KpiQuantity" Text="0" FontSize="13" FontWeight="SemiBold" Foreground="#333"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="รายได้: " FontSize="13" Foreground="#555"/>
+                                <TextBlock x:Name="KpiRevenue" Text="฿0.00" FontSize="13" FontWeight="SemiBold" Foreground="#333"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ===== Main ===== -->
+            <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="16" Effect="{StaticResource SoftShadow}">
+                <Grid>
+
+                    <!-- 0) ประวัติการซื้อขาย -->
+                    <Grid x:Name="TransactionPanel" Visibility="Visible">
+                        <DataGrid x:Name="TransactionGrid"
+                                  Style="{StaticResource NiceGrid}"
+                                  ColumnWidth="*"
+                                  MouseDoubleClick="TransactionGrid_MouseDoubleClick">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="ดูรายละเอียดคำสั่งซื้อ…" Click="OpenSelectedOrderDetail_Click"/>
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+
+                            <!-- บาลานซ์คอลัมน์ + ลำดับแทน OrderID -->
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ลำดับ" Binding="{Binding Seq}" Width="80"/>
+                                <DataGridTextColumn Header="Customer" Binding="{Binding Customer}" Width="2*"/>
+                                <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=dd/MM/yyyy}" Width="130"/>
+                                <DataGridTextColumn Header="Items" Binding="{Binding Items}" Width="90"/>
+                                <DataGridTextColumn Header="Qty" Binding="{Binding Qty}" Width="90"/>
+                                <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat={}{0:N2}}" Width="140"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+
+                    <!-- 1) สินค้าขายดี -->
+                    <Grid x:Name="TopProductsPanel" Visibility="Collapsed">
+                        <DataGrid x:Name="TopProductGrid" Style="{StaticResource NiceGrid}" ColumnWidth="*">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Product" Binding="{Binding Product}" Width="2*"/>
+                                <DataGridTextColumn Header="Subcategory" Binding="{Binding Subcategory}" Width="*"/>
+                                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
+                                <DataGridTextColumn Header="Sold" Binding="{Binding Sold}" Width="120"/>
+                                <DataGridTextColumn Header="Revenue" Binding="{Binding Revenue, StringFormat={}{0:N2}}" Width="160"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+
+                    <!-- 2) หมวดย่อยขายดี -->
+                    <Grid x:Name="SubcategoryPanel" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                                   Text="หมวดย่อยขายดี (ตามจำนวนที่ขายออก)"
+                                   FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                        <ScrollViewer x:Name="BarScroll"
+                                      Grid.Row="1"
+                                      VerticalScrollBarVisibility="Disabled"
+                                      HorizontalScrollBarVisibility="Auto"
+                                      CanContentScroll="True">
+                            <Grid>
+                                <ItemsControl x:Name="SubcategoryChart"
+                                              MinWidth="{Binding ElementName=BarScroll, Path=ActualWidth}"
+                                              HorizontalAlignment="Center"
+                                              VirtualizingStackPanel.IsVirtualizing="True"
+                                              VirtualizingStackPanel.VirtualizationMode="Recycling"
+                                              ScrollViewer.CanContentScroll="True">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="12,0" VerticalAlignment="Stretch">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+
+                                                <!-- แท่ง -->
+                                                <Border Grid.Row="0"
+                                                        VerticalAlignment="Bottom"
+                                                        Background="#3B82F6"
+                                                        CornerRadius="6"
+                                                        Width="42"
+                                                        Height="{Binding Height}"/>
+
+                                                <!-- ป้ายชื่อ -->
+                                                <TextBlock Grid.Row="1" Text="{Binding Label}"
+                                                           FontSize="11" Foreground="#555"
+                                                           TextAlignment="Center" Margin="0,8,0,0"
+                                                           Width="92" TextTrimming="CharacterEllipsis"
+                                                           TextOptions.TextFormattingMode="Display"/>
+
+                                                <!-- จำนวนชิ้น -->
+                                                <TextBlock Grid.Row="2" Text="{Binding Value, StringFormat={}{0:N0} ชิ้น}"
+                                                           FontSize="11" Foreground="#777"
+                                                           TextAlignment="Center" Width="92"
+                                                           TextOptions.TextFormattingMode="Display"/>
+
+                                                <!-- ยอดเงินจริง -->
+                                                <TextBlock Grid.Row="3" Text="{Binding Revenue, StringFormat=฿{0:N2}}"
+                                                           FontSize="11" Foreground="#111"
+                                                           FontWeight="SemiBold"
+                                                           TextAlignment="Center" Width="92"
+                                                           Margin="0,2,0,0"
+                                                           TextOptions.TextFormattingMode="Display"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

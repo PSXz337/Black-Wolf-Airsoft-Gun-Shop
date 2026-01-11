@@ -1,0 +1,77 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+
+		<!-- ปิดคำเตือนแพ็กเกจที่ target .NET Framework (NetOffice) -->
+		<NoWarn>$(NoWarn);NU1701</NoWarn>
+
+		<!-- คัดลอก DLL ของแพ็กเกจไปที่โฟลเดอร์รันไทม์เสมอ -->
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+		<!-- ให้บิตตรงกับ Office ที่เครื่อง: ส่วนใหญ่ x64; ถ้า Office เป็น 32-bit เปลี่ยนเป็น x86 -->
+		<PlatformTarget>x64</PlatformTarget>
+		<Prefer32Bit>false</Prefer32Bit>
+	</PropertyGroup>
+
+	<!-- แพ็กเกจหลัก -->
+	<ItemGroup>
+		<PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.0-rc6.1" />
+		<PackageReference Include="MySql.Data.EntityFrameworkCore" Version="8.0.22" />
+		<PackageReference Include="NetOfficeFw.Word" Version="1.9.7" />
+		<PackageReference Include="NetOfficeFw.Office" Version="1.9.7" />
+		<PackageReference Include="QuestPDF" Version="2024.6.0" />
+		<PackageReference Include="ScottPlot.WPF" Version="5.1.57" />
+		<PackageReference Include="SkiaSharp" Version="3.119.1" />
+		<PackageReference Include="SkiaSharp.Views" Version="3.119.1" />
+	</ItemGroup>
+
+	<!-- รูปภาพที่ต้องคัดลอกไป Output -->
+	<ItemGroup>
+		<Content Include="Images\*.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<ItemGroup>
+	  <Content Remove="Images\black-wolf.png" />
+	  <Content Remove="Images\profile1.png" />
+	  <Content Remove="Images\qr.png" />
+	</ItemGroup>
+
+	<!-- รูปที่ฝังใน Resource ของ WPF -->
+	<ItemGroup>
+		<Resource Include="Images\banner1.png" />
+		<Resource Include="Images\banner2.png" />
+		<Resource Include="Images\banner3.png" />
+		<Resource Include="Images\black-wolf.png" />
+		<Resource Include="Images\cart.png" />
+		<Resource Include="Images\logo.png" />
+		<Resource Include="Images\profile.png" />
+		<Resource Include="Images\profile1.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\qr.png" />
+		<Resource Include="Images\search.png" />
+		<Resource Include="Images\user.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Update="Images\cart.png">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Update="Images\logout.png">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Update="Images\profile-picture.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Update="Images\search.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+</Project>

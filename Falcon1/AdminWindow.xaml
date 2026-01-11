@@ -1,0 +1,83 @@
+﻿<Window x:Class="Falcon1.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Falcon1"
+        Title="Admin Panel"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFFDFDFD"
+        MinWidth="1550" MinHeight="824">
+
+    <!-- ให้สี/พื้นหลังตรงกับ Main -->
+    <Window.Resources>
+        <SolidColorBrush x:Key="BrandBlack" Color="#000000"/>
+        <SolidColorBrush x:Key="ShellBg" Color="White"/>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource ShellBg}">
+        <Grid.RowDefinitions>
+            <!-- แถบดำบน (80px) -->
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== HEADER ดำ ===== -->
+        <Border Grid.Row="0" Background="{StaticResource BrandBlack}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ปุ่มเมนู -->
+                <Button x:Name="BtnMenu"
+                        Width="44" Height="36"
+                        HorizontalAlignment="Left" VerticalAlignment="Center"
+                        Margin="16,0,0,0"
+                        Background="Transparent" Foreground="White"
+                        BorderBrush="Transparent" Cursor="Hand"
+                        Click="OpenMenu_Click">
+                    <TextBlock Text="☰" FontSize="22" VerticalAlignment="Center"/>
+                </Button>
+
+                <!-- โลโก้ -->
+                <Image Grid.Column="1"
+                       Source="/Images/logo2.png" Height="61"
+                       Margin="12,0,1360,0"
+                       VerticalAlignment="Center"
+                       Stretch="UniformToFill"
+                       SnapsToDevicePixels="True"
+                       UseLayoutRounding="True" Grid.ColumnSpan="2"/>
+
+                <!-- ข้อความตรงกลาง -->
+                <TextBlock Grid.Column="2"
+                           Text="Admin Panel"
+                           Foreground="White"
+                           FontSize="28"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Top" Margin="619,19,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- ===== CONTENT หลัก ===== -->
+        <Border Grid.Row="1" Background="{StaticResource ShellBg}">
+            <Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Padding="0" Margin="0">
+                    <Grid x:Name="MainHost"/>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- ===== SideMenu ครอบทั้งหน้า ===== -->
+        <local:SideMenu x:Name="SidePanel"
+                        Grid.Row="0"
+                        Grid.RowSpan="2"
+                        Visibility="Collapsed"
+                        Panel.ZIndex="1000"
+                        MenuClicked="SidePanel_MenuClicked"/>
+    </Grid>
+</Window>

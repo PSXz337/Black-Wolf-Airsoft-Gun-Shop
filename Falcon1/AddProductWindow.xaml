@@ -1,0 +1,8 @@
+﻿<Window x:Class="Falcon1.AddProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Falcon1.Controls"
+        Title="Add Product - Airsoft" Height="820" Width="1280"
+        WindowStartupLocation="CenterScreen" Background="White">
+    <controls:AddEditProductControl x:Name="Editor"/>
+</Window>
